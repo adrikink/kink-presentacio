@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<title>KINK — TFG · Adrià Kink Vilanova</title>
+<style>
+
+/* ─── RESET ─── */
+*{margin:0;padding:0;box-sizing:border-box}
+img{display:block}
+
+/* ─── ROOT ─── */
+:root{
+  --negro:   #0C0C0C;
+  --blanc:   #F0F2F5;
+  --azul:    #7699D6;
+  --azult:   #24A2DA;
+  --grisc:   #E6E9EE;
+  --grisp:   #C4C2C1;
+  --T:'helvetica-now-display','Helvetica Neue','Helvetica','Arial Black',sans-serif;
+  --B:'helvetica-now-text','Helvetica Neue','Helvetica','Arial',sans-serif;
+}
+
+/* ─── IZMIR FONTS ─── */
+@font-face{
+  font-family:'Izmir';
+  src:url('fonts/Fontspring-DEMO-izmir-extrabold.otf') format('opentype');
+  font-weight:800;font-style:normal;
+}
+@font-face{
+  font-family:'Izmir';
+  src:url('fonts/Fontspring-DEMO-izmir-black.otf') format('opentype');
+  font-weight:900;font-style:normal;
+}
+@font-face{
+  font-family:'Izmir';
+  src:url('fonts/Fontspring-DEMO-izmir-bold.otf') format('opentype');
+  font-weight:700;font-style:normal;
+}
+@font-face{
+  font-family:'Izmir';
+  src:url('fonts/Fontspring-DEMO-izmir-regular.otf') format('opentype');
+  font-weight:400;font-style:normal;
+}
+
+/* ─── SHELL ─── */
+html,body{
+  width:100vw;height:100vh;
+  overflow:hidden;
+  background:#050505;
+  display:flex;align-items:center;justify-content:center;
+}
+#pres{
+  width:1280px;height:720px;
+  position:relative;
+  transform-origin:center center;
+  flex-shrink:0;
+}
+
+/* ─── SLIDE BASE ─── */
+.slide{
+  position:absolute;inset:0;
+  width:1280px;height:720px;
+  overflow:hidden;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .55s cubic-bezier(.4,0,.2,1);
+  background:#EEE9E1;
+}
+.slide.active{
+  opacity:1;
+  pointer-events:all;
+}
+
+/* ─── PROGRESS ─── */
+#prog{
+  position:absolute;
+  bottom:0;left:0;
+  height:2px;
+  background:var(--azul);
+  transition:width .45s ease;
+  z-index:100;
+  border-radius:0 2px 0 0;
+}
+
+/* ─── GLOBAL ELEMENTS ─── */
+.meta-bar{
+  position:absolute;top:0;left:0;right:0;
+  padding:36px 64px 0;
+  display:flex;align-items:center;justify-content:space-between;
+  z-index:20;
+  pointer-events:none;
+}
+.meta-tag{
+  font-family:var(--T);font-size:10px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--azul);
+}
+.meta-tag.w{color:rgba(255,255,255,.35)}
+.meta-num{
+  font-family:var(--B);font-size:10px;font-weight:500;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--grisp);
+}
+.meta-num.w{color:rgba(255,255,255,.2)}
+
+/* ─── TYPE SYSTEM ─── */
+.ey{/* eyebrow */
+  font-family:var(--T);font-size:10px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--azul);
+}
+.h1{
+  font-family:var(--T);font-weight:900;
+  font-size:100px;line-height:.93;letter-spacing:-.035em;
+  color:var(--negro);
+}
+.h2{
+  font-family:var(--T);font-weight:900;
+  font-size:68px;line-height:.97;letter-spacing:-.03em;
+  color:var(--negro);
+}
+.h3{
+  font-family:var(--T);font-weight:900;
+  font-size:44px;line-height:1.05;letter-spacing:-.022em;
+  color:var(--negro);
+}
+.h4{
+  font-family:var(--T);font-weight:800;
+  font-size:28px;line-height:1.1;letter-spacing:-.015em;
+  color:var(--negro);
+}
+.body{
+  font-family:var(--B);font-size:15px;font-weight:400;
+  line-height:1.65;color:#666;
+}
+.caption{
+  font-family:var(--B);font-size:12px;font-weight:400;
+  letter-spacing:.03em;color:#999;
+}
+.w{color:#fff!important}
+.azul{color:var(--azul)!important}
+
+/* RULE */
+.rule{width:40px;height:2px;background:var(--azul)}
+
+/* PILL */
+.pill{
+  display:inline-flex;align-items:center;
+  padding:7px 16px;border-radius:100px;
+  font-family:var(--T);font-size:10px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.pill-fill{background:var(--azul);color:#fff}
+.pill-line{border:1.5px solid rgba(12,12,12,.2);color:var(--negro)}
+.pill-line-w{border:1.5px solid rgba(255,255,255,.25);color:#fff}
+
+
+/* ══════════════════════════════════════
+   S01 · PORTADA
+══════════════════════════════════════ */
+#s1{background:#EEE9E1}
+
+#s1 .photo{
+  position:absolute;right:0;top:0;
+  width:800px;height:720px;
+  object-fit:cover;object-position:40% center;
+}
+#s1 .vignette{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,
+    #EEE9E1 38%,
+    rgba(238,233,225,.97) 46%,
+    rgba(238,233,225,.7) 54%,
+    rgba(238,233,225,.15) 62%,
+    transparent 68%
+  );
+}
+#s1 .col{
+  position:absolute;
+  left:64px;top:0;bottom:0;width:560px;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:0;
+}
+#s1 .logomark{
+  margin-bottom:40px;
+}
+#s1 .logomark img{
+  height:110px;width:auto;
+  object-fit:contain;
+}
+#s1 .kink-label{
+  font-family:var(--T);font-size:10px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--azul);margin-bottom:20px;
+}
+#s1 .title{
+  font-family:var(--T);font-weight:700;font-size:18px;
+  line-height:1.55;letter-spacing:.01em;
+  color:rgba(12,12,12,.65);
+  max-width:400px;margin-bottom:48px;
+}
+#s1 .divider{
+  width:32px;height:2px;background:var(--azul);
+  margin-bottom:32px;
+}
+#s1 .credits{display:flex;flex-direction:column;gap:8px}
+#s1 .credit-row{
+  font-family:var(--B);font-size:13px;
+  color:rgba(12,12,12,.45);
+}
+#s1 .credit-row strong{color:var(--negro);font-weight:600}
+#s1 .corner{
+  position:absolute;bottom:36px;right:64px;
+  font-family:var(--T);font-size:10px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(12,12,12,.2);
+}
+
+
+/* ══════════════════════════════════════
+   S02 · JUSTIFICACIÓ
+══════════════════════════════════════ */
+/* S02 LEFT COLUMN */
+#s2 .col{
+  position:absolute;
+  left:80px;top:0;bottom:0;width:360px;
+  display:flex;flex-direction:column;justify-content:center;
+  padding-top:36px;
+}
+#s2 .question{
+  font-family:var(--T);font-weight:900;
+  font-size:36px;line-height:1.05;letter-spacing:-.025em;
+  color:var(--negro);margin-bottom:48px;
+}
+#s2 .question em{color:var(--azul);font-style:normal}
+/* vertical timeline */
+#s2 .evol{
+  display:flex;flex-direction:column;
+  gap:0;
+  border-left:2px solid var(--grisc);
+  padding-left:24px;
+}
+#s2 .evol-step{
+  display:flex;align-items:center;gap:10px;
+  position:relative;
+}
+#s2 .evol-step::before{
+  content:'';
+  position:absolute;left:-30px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--grisp);
+  border:2px solid #EEE9E1;
+}
+#s2 .evol-step.final::before{background:var(--azul)}
+#s2 .evol-label{
+  font-family:var(--T);font-size:16px;font-weight:800;
+  letter-spacing:-.01em;color:var(--negro);
+  padding:12px 0;
+}
+#s2 .evol-label.final{color:var(--azul)}
+#s2 .evol-arrow{
+  font-family:var(--B);font-size:13px;
+  color:var(--grisp);padding:2px 0 2px 24px;
+}
+/* floating mac windows */
+#s2 .fwin{
+  position:absolute;
+  border-radius:10px;
+  background:#fff;
+  box-shadow:0 24px 64px rgba(0,0,0,.15), 0 2px 6px rgba(0,0,0,.07);
+  overflow:hidden;
+}
+#s2 .fwin-bar{
+  height:28px;
+  background:#ebebeb;
+  display:flex;align-items:center;
+  padding:0 10px;gap:6px;
+  border-bottom:1px solid rgba(0,0,0,.06);
+  flex-shrink:0;
+  position:relative;
+}
+#s2 .fd{width:10px;height:10px;border-radius:50%}
+#s2 .fwin-label{
+  position:absolute;left:50%;transform:translateX(-50%);
+  font-family:var(--B);font-size:11px;font-weight:600;
+  color:#555;letter-spacing:.02em;white-space:nowrap;
+}
+#s2 .fwin img{
+  display:block;width:100%;
+  height:auto;
+}
+
+
+/* ══════════════════════════════════════
+   S03 · OBJECTIUS
+══════════════════════════════════════ */
+#s3 .col{
+  position:absolute;
+  left:64px;right:64px;top:0;bottom:0;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:0;
+}
+/* Objectiu principal */
+#s3 .main-obj{
+  text-align:center;
+  padding:0 80px 44px;
+  border-bottom:1px solid rgba(12,12,12,.1);
+  margin-bottom:0;
+}
+#s3 .main-obj-label{
+  font-family:var(--B);font-size:10px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--azul);margin-bottom:14px;
+}
+#s3 .main-obj-text{
+  font-family:var(--T);font-size:28px;font-weight:900;
+  line-height:1.1;letter-spacing:-.02em;color:var(--negro);
+}
+#s3 .main-obj-text em{color:var(--azul);font-style:normal}
+/* Sub-objectius */
+#s3 .grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  border-top:none;
+}
+#s3 .obj{
+  padding:36px 40px 36px 0;
+  border-right:1px solid rgba(12,12,12,.1);
+}
+#s3 .obj:last-child{border-right:none}
+#s3 .obj:not(:first-child){padding-left:40px}
+#s3 .obj-n{
+  font-family:var(--T);font-weight:900;
+  font-size:52px;line-height:1;letter-spacing:-.05em;
+  color:var(--azul);
+  margin-bottom:14px;
+}
+#s3 .obj-t{
+  font-family:var(--T);font-size:17px;font-weight:800;
+  line-height:1.2;letter-spacing:-.01em;
+  color:var(--negro);margin-bottom:8px;
+}
+#s3 .obj-sub{
+  font-family:var(--B);font-size:12px;font-weight:400;
+  color:rgba(12,12,12,.38);line-height:1.45;
+}
+
+
+/* ══════════════════════════════════════
+   S04 · MARC TEÒRIC
+══════════════════════════════════════ */
+#s4{background:#EEE9E1}
+
+#s4 .col{
+  position:absolute;
+  left:64px;right:64px;top:0;bottom:0;
+  display:flex;flex-direction:column;justify-content:center;
+}
+#s4 .head{margin-bottom:56px}
+#s4 .pillars{
+  display:grid;grid-template-columns:1fr 1fr 1fr 1fr;
+  border-top:1px solid rgba(12,12,12,.1);
+}
+#s4 .pillar{
+  padding:40px 36px 40px 0;
+  border-right:1px solid rgba(12,12,12,.1);
+}
+#s4 .pillar:last-child{border-right:none}
+#s4 .pillar:not(:first-child){padding-left:36px}
+#s4 .p-ico{
+  font-size:22px;margin-bottom:24px;opacity:.3;
+  color:var(--negro);
+}
+#s4 .p-name{
+  font-family:var(--T);font-size:22px;font-weight:900;
+  color:var(--negro);letter-spacing:-.01em;line-height:1;
+  margin-bottom:20px;
+}
+#s4 .p-kws{display:flex;flex-direction:column;gap:8px}
+#s4 .p-kw{
+  font-family:var(--B);font-size:12.5px;font-weight:400;
+  color:#888;letter-spacing:.02em;
+}
+
+
+/* ══════════════════════════════════════
+   S05 · REFERENTS
+══════════════════════════════════════ */
+#s5 .layout{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+}
+#s5 .header{
+  padding:58px 64px 20px;
+  border-bottom:1px solid rgba(12,12,12,.09);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+#s5 .grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  flex:1;min-height:0;
+}
+#s5 .cell{
+  border-right:1px solid rgba(12,12,12,.08);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:28px 28px 32px;
+}
+#s5 .cell::after{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,.65) 0%, rgba(0,0,0,.1) 50%, transparent 100%);
+  pointer-events:none;
+}
+#s5 .cell:last-child{border-right:none}
+#s5 .cell-bg{
+  position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;
+  opacity:1;
+}
+#s5 .cell-color{
+  position:absolute;inset:0;opacity:.05;
+}
+#s5 .cell-tag{position:relative;z-index:2;margin-bottom:10px}
+#s5 .cell-name{
+  font-family:var(--T);font-weight:900;font-size:28px;
+  letter-spacing:-.02em;line-height:1;
+  color:#fff;
+  position:relative;z-index:2;margin-bottom:10px;
+}
+#s5 .cell-learn{
+  font-family:var(--B);font-size:12px;color:rgba(255,255,255,.7);
+  line-height:1.45;position:relative;z-index:2;
+}
+
+
+/* ══════════════════════════════════════
+   S06 · METODOLOGIA
+══════════════════════════════════════ */
+#s6 .col{
+  position:absolute;
+  left:64px;right:64px;top:0;bottom:0;
+  display:flex;flex-direction:column;justify-content:center;
+}
+#s6 .head{margin-bottom:56px}
+#s6 .tl{
+  display:grid;grid-template-columns:1fr 1fr 1fr 1fr;
+  border-top:1px solid rgba(12,12,12,.1);
+  position:relative;
+}
+#s6 .tl::after{/* connecting line */
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(to right, var(--azul) 0%, var(--azult) 100%);
+}
+#s6 .phase{
+  padding:40px 36px 0 0;
+  position:relative;
+}
+#s6 .phase:not(:first-child){padding-left:36px}
+#s6 .phase-dot{
+  position:absolute;top:-5px;left:0;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--azul);
+  border:2px solid var(--blanc);
+  box-shadow:0 0 0 1.5px var(--azul);
+}
+#s6 .phase:not(:first-child) .phase-dot{left:36px}
+#s6 .phase-n{
+  font-family:var(--T);font-size:10px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--azul);margin-bottom:14px;margin-top:32px;
+}
+#s6 .phase-name{
+  font-family:var(--T);font-size:28px;font-weight:900;
+  letter-spacing:-.02em;line-height:1;
+  color:var(--negro);margin-bottom:16px;
+}
+#s6 .phase-desc{
+  font-family:var(--B);font-size:13px;color:#888;
+  line-height:1.5;max-width:240px;
+}
+
+
+/* ══════════════════════════════════════
+   S07 · CONSTRUCCIÓ DE KINK
+══════════════════════════════════════ */
+#s6{display:flex;position:relative;}
+#s6 .s7-info{
+  position:absolute;left:0;top:0;bottom:0;width:300px;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:72px 32px 56px 64px;
+  gap:28px;
+}
+#s6 .block-label{
+  font-family:var(--T);font-size:10px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--azul);margin-bottom:12px;
+}
+#s6 .palette{display:flex;gap:6px}
+#s6 .sw-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+#s6 .sw{width:100%;height:32px;border-radius:6px;}
+#s6 .sw-hex{font-family:var(--B);font-size:8px;color:#aaa;letter-spacing:.02em;text-align:center;}
+#s6 .type-row{display:flex;gap:20px;}
+#s6 .type-item .ta{font-size:36px;font-weight:800;letter-spacing:-.03em;color:var(--negro);line-height:1;font-family:'Izmir',sans-serif;}
+#s6 .type-item .tb{font-family:'Izmir',sans-serif;font-size:36px;font-weight:400;letter-spacing:-.01em;color:var(--negro);line-height:1;}
+#s6 .type-item .td{font-family:var(--B);font-size:9px;color:#bbb;margin-top:5px;letter-spacing:.03em;}
+#s6 .pub-pills{display:flex;flex-direction:column;gap:6px;}
+#s6 .pub-yes{font-family:var(--T);font-size:10px;font-weight:800;background:var(--azul);color:#fff;padding:5px 12px;border-radius:20px;letter-spacing:.02em;display:inline-block;width:fit-content;}
+#s6 .pub-no{font-family:var(--T);font-size:10px;font-weight:800;color:#ccc;border:1px solid #ddd;padding:5px 12px;border-radius:20px;letter-spacing:.02em;text-decoration:line-through;display:inline-block;width:fit-content;}
+
+/* finestres guia estils */
+#s6 .s7-wins{
+  position:absolute;
+  left:300px;right:0;top:0;bottom:0;
+  display:flex;align-items:center;justify-content:center;
+  gap:16px;
+  padding:56px 40px 40px 16px;
+}
+#s6 .s7w{
+  flex:1;
+  border-radius:10px;
+  background:#fff;
+  box-shadow:0 20px 56px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.07);
+  overflow:hidden;
+}
+#s6 .s7w-bar{
+  height:28px;flex-shrink:0;
+  background:#ebebeb;
+  display:flex;align-items:center;
+  padding:0 10px;gap:6px;
+  border-bottom:1px solid rgba(0,0,0,.06);
+}
+#s6 .s7w-bar::before{
+  content:'';width:10px;height:10px;border-radius:50%;background:#ff5f57;flex-shrink:0;
+  box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840;
+}
+#s6 .s7w img{
+  display:block;width:100%;height:auto;
+}
+
+
+/* ══════════════════════════════════════
+   S08 · DESENVOLUPAMENT
+══════════════════════════════════════ */
+#s7 .s8-title{
+  position:absolute;left:60px;top:0;bottom:0;width:220px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+#s7 .s8-title h2{
+  font-family:var(--T);font-size:38px;font-weight:900;
+  line-height:1.05;letter-spacing:-.025em;color:var(--negro);
+  margin-bottom:16px;
+}
+#s7 .s8-title h2 em{color:var(--azul);font-style:normal}
+#s7 .s8-title p{
+  font-family:var(--B);font-size:13px;color:#999;line-height:1.5;
+}
+/* mac windows reutilitzats */
+#s7 .win{
+  position:absolute;
+  border-radius:10px;background:#fff;
+  box-shadow:0 20px 60px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.06);
+  overflow:hidden;
+}
+#s7 .win-bar{
+  height:28px;background:#ebebeb;
+  display:flex;align-items:center;padding:0 10px;gap:6px;
+  border-bottom:1px solid rgba(0,0,0,.06);
+  position:relative;flex-shrink:0;
+}
+#s7 .wd{width:10px;height:10px;border-radius:50%}
+#s7 .win-label{
+  position:absolute;left:50%;transform:translateX(-50%);
+  font-family:var(--B);font-size:11px;font-weight:600;
+  color:#555;letter-spacing:.02em;white-space:nowrap;
+}
+#s7 .win img{display:block;width:100%;height:auto}
+/* pair connector */
+#s7 .pair-connector{
+  position:absolute;
+  height:1px;
+  background:rgba(12,12,12,.18);
+  pointer-events:none;
+}
+#s7 .pair-connector::after{
+  content:'Digital → Físic';
+  position:absolute;left:50%;transform:translateX(-50%);
+  top:6px;
+  font-family:var(--B);font-size:8.5px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(12,12,12,.3);white-space:nowrap;
+}
+
+
+/* ══════════════════════════════════════
+   S09 · RESULTAT FINAL
+══════════════════════════════════════ */
+#s8{background:#EEE9E1}
+
+/* S09 */
+#s8{background:#EEE9E1;display:flex;flex-direction:column;}
+
+/* text top */
+#s8 .s9-top{
+  flex-shrink:0;height:252px;
+  display:flex;align-items:center;
+  padding:0 64px;
+  gap:64px;
+  border-bottom:1px solid rgba(12,12,12,.1);
+  position:relative;z-index:5;
+}
+#s8 .s9-title-block{flex-shrink:0;}
+#s8 .s9-ey{
+  font-family:var(--B);font-size:9px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--azul);margin-bottom:14px;
+}
+#s8 .s9-title{
+  font-family:var(--T);font-size:44px;font-weight:900;
+  line-height:.95;letter-spacing:-.035em;color:var(--negro);
+}
+#s8 .s9-divider{
+  width:1px;align-self:stretch;
+  background:rgba(12,12,12,.1);flex-shrink:0;
+  margin:28px 0;
+}
+#s8 .s9-desc{
+  font-family:var(--B);font-size:13px;color:#888;
+  line-height:1.65;max-width:320px;
+}
+#s8 .s9-tags{
+  margin-left:auto;
+  display:flex;flex-direction:column;gap:8px;
+  flex-shrink:0;
+}
+#s8 .s9-tag{
+  font-family:var(--B);font-size:9px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(12,12,12,.4);
+  padding-left:12px;
+  border-left:2px solid var(--azul);
+}
+
+/* photo strip */
+#s8 .s9-grid{
+  flex:1;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1fr;
+}
+#s8 .s9-cell{
+  border-right:1px solid rgba(0,0,0,.08);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:20px 24px 24px;
+}
+#s8 .s9-cell:last-child{border-right:none}
+#s8 .s9-cell::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.65) 0%,rgba(0,0,0,.05) 55%,transparent 100%);
+  pointer-events:none;
+}
+#s8 .s9-bg{
+  position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+}
+#s8 .s9-label{
+  font-family:var(--B);font-size:8.5px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);
+  position:relative;z-index:2;margin-bottom:6px;
+}
+#s8 .s9-name{
+  font-family:var(--T);font-weight:900;font-size:20px;
+  letter-spacing:-.02em;line-height:1;
+  color:#fff;position:relative;z-index:2;
+}
+
+
+/* ══════════════════════════════════════
+   S10 · VALIDACIÓ
+══════════════════════════════════════ */
+#s9 .layout{
+  position:absolute;inset:0;
+  display:flex;
+}
+#s9 .left-col{
+  width:390px;flex-shrink:0;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:72px 44px 72px 64px;
+}
+#s9 .head{margin-bottom:44px}
+#s9 .stats{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;
+  border-top:1px solid rgba(12,12,12,.1);
+  border-left:1px solid rgba(12,12,12,.1);
+}
+#s9 .stat{
+  padding:24px 24px 24px 28px;
+  border-right:1px solid rgba(12,12,12,.1);
+  border-bottom:1px solid rgba(12,12,12,.1);
+}
+#s9 .stat-n{
+  font-family:var(--T);font-weight:900;
+  font-size:48px;line-height:1;letter-spacing:-.04em;
+  color:var(--azul);margin-bottom:8px;
+}
+#s9 .stat-l{
+  font-family:var(--B);font-size:11.5px;color:#777;line-height:1.4;
+}
+#s9 .platforms{
+  display:flex;gap:8px;margin-top:28px;flex-wrap:wrap;
+}
+#s9 .plat{
+  display:flex;align-items:center;gap:7px;
+  padding:7px 16px;
+  border:1.5px solid rgba(12,12,12,.14);
+  border-radius:100px;
+  font-family:var(--T);font-size:10px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--negro);
+}
+#s9 .plat-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--azul);flex-shrink:0;
+}
+
+/* mac-window photo cards */
+#s9 .photos-area{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  padding:48px 40px 48px 16px;
+}
+#s9 .pw{
+  border-radius:10px;
+  flex:1;
+  background:#fff;
+  box-shadow:0 20px 56px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.07);
+  overflow:hidden;
+}
+#s9 .pw-bar{
+  height:28px;
+  background:#ebebeb;
+  display:flex;align-items:center;
+  padding:0 10px;gap:6px;
+  border-bottom:1px solid rgba(0,0,0,.06);
+  position:relative;flex-shrink:0;
+}
+#s9 .pw-bar::before{
+  content:'';width:10px;height:10px;border-radius:50%;background:#ff5f57;flex-shrink:0;
+  box-shadow:16px 0 0 #febc2e, 32px 0 0 #28c840;
+}
+#s9 .pw-title{
+  position:absolute;left:50%;transform:translateX(-50%);
+  font-family:var(--B);font-size:11px;font-weight:600;
+  color:#555;letter-spacing:.02em;white-space:nowrap;
+}
+#s9 .pw-img{
+  display:block;width:100%;height:390px;
+  object-fit:cover;object-position:center top;
+}
+
+
+/* ══════════════════════════════════════
+   S11 · CONCLUSIONS
+══════════════════════════════════════ */
+#s10{background:#EEE9E1}
+
+#s10 .col{
+  position:absolute;
+  left:64px;right:500px;top:0;bottom:0;
+  display:flex;flex-direction:column;justify-content:center;
+}
+#s10 .s11-win{
+  position:absolute;
+  right:32px;top:60px;bottom:64px;
+  width:460px;
+  border-radius:10px;
+  background:#fff;
+  box-shadow:0 24px 64px rgba(0,0,0,.15), 0 2px 8px rgba(0,0,0,.08);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+#s10 .s11-win-bar{
+  height:28px;flex-shrink:0;
+  background:#ebebeb;
+  display:flex;align-items:center;
+  padding:0 10px;gap:6px;
+  border-bottom:1px solid rgba(0,0,0,.06);
+  position:relative;
+}
+#s10 .s11-win-bar::before{
+  content:'';width:10px;height:10px;border-radius:50%;background:#ff5f57;flex-shrink:0;
+  box-shadow:16px 0 0 #febc2e, 32px 0 0 #28c840;
+}
+#s10 .s11-win-title{
+  position:absolute;left:50%;transform:translateX(-50%);
+  font-family:var(--B);font-size:11px;font-weight:600;
+  color:#555;letter-spacing:.02em;white-space:nowrap;
+}
+#s10 .s11-win img{
+  display:block;width:100%;flex:1;
+  object-fit:cover;object-position:center top;
+}
+#s10 .head{margin-bottom:0}
+#s10 .items{
+  display:flex;flex-direction:column;
+  margin-top:48px;
+}
+#s10 .ci{
+  display:flex;align-items:baseline;gap:36px;
+  padding:28px 0;
+  border-bottom:1px solid rgba(12,12,12,.1);
+}
+#s10 .ci:last-child{border-bottom:none}
+#s10 .ci-n{
+  font-family:var(--T);font-size:11px;font-weight:700;
+  letter-spacing:.15em;color:var(--azul);
+  flex-shrink:0;width:28px;
+}
+#s10 .ci-t{
+  font-family:var(--T);font-size:34px;font-weight:900;
+  line-height:1.1;letter-spacing:-.02em;color:var(--negro);
+}
+#s10 .ci-t em{color:var(--azul);font-style:normal}
+
+#s10 .footer-bar{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  padding:20px 64px;
+  border-top:1px solid rgba(12,12,12,.1);
+  display:flex;align-items:center;gap:20px;
+}
+#s10 .footer-label{
+  font-family:var(--B);font-size:9.5px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(12,12,12,.35);
+  white-space:nowrap;flex-shrink:0;
+}
+#s10 .footer-pills{
+  display:flex;gap:8px;flex-wrap:wrap;
+}
+#s10 .fp{
+  font-family:var(--B);font-size:9.5px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 13px;
+  border-radius:100px;
+  border:1px solid rgba(12,12,12,.18);
+  color:var(--negro);
+}
+
+
+/* ══════════════════════════════════════
+   S12 · FINAL
+══════════════════════════════════════ */
+#s11{background:#0C0C0C}
+
+#s11 .bg{
+  position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;
+  object-position:center;
+  opacity:.55;
+}
+#s11 .center{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+#s11 .f-logo{
+  margin-bottom:20px;
+}
+#s11 .f-logo img{
+  height:140px;width:auto;object-fit:contain;
+  filter:brightness(0) invert(1);
+  opacity:.95;
+}
+#s11 .f-word{
+  font-family:var(--T);font-weight:900;
+  font-size:128px;line-height:1;letter-spacing:-.045em;
+  color:#fff;
+}
+#s11 .f-sub{
+  font-family:var(--B);font-size:12px;
+  color:rgba(255,255,255,.25);
+  margin-top:28px;letter-spacing:.18em;text-transform:uppercase;
+}
+
+</style>
+</head>
+<body>
+<div id="pres">
+
+
+<!-- ══════════════════════════════════════
+     S01 · PORTADA
+══════════════════════════════════════ -->
+<div class="slide active" id="s1">
+
+  <img class="photo" src="presentació/0fb5aa94-df1e-4814-894b-e3f971448177.png" alt="">
+  <div class="vignette"></div>
+
+  <div class="col">
+    <div class="logomark">
+      <img src="presentació/carpeta sin título/1x/Mesa de trabajo 1.png" alt="KINK logo">
+    </div>
+    <div class="kink-label">Treball Final de Grau · 2025–2026</div>
+    <div class="title">
+      Disseny i identitat visual d'una marca emergent: desenvolupament gràfic per a KINK
+    </div>
+    <div class="divider"></div>
+    <div class="credits">
+      <div class="credit-row"><strong>Adrià Kink Vilanova</strong></div>
+      <div class="credit-row">Tutor · <strong>Jordi Caralt</strong></div>
+      <div class="credit-row">Grau en Comunicació Audiovisual i Multimèdia</div>
+    </div>
+  </div>
+
+  <div class="corner">01 — 11</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     S02 · JUSTIFICACIÓ
+══════════════════════════════════════ -->
+<div class="slide" id="s2">
+
+  <div class="meta-bar">
+    <span class="meta-tag">Justificació</span>
+    <span class="meta-num">02 — 11</span>
+  </div>
+
+  <!-- LEFT: title + vertical timeline -->
+  <div class="col">
+    <div class="question">Per què<br><em>aquest projecte?</em></div>
+    <div class="evol">
+      <div class="evol-step">
+        <div class="evol-label">Avorriment</div>
+      </div>
+      <div class="evol-arrow">↓</div>
+      <div class="evol-step">
+        <div class="evol-label">Curiositat</div>
+      </div>
+      <div class="evol-arrow">↓</div>
+      <div class="evol-step">
+        <div class="evol-label">Primera peça</div>
+      </div>
+      <div class="evol-arrow">↓</div>
+      <div class="evol-step">
+        <div class="evol-label">Sense identitat</div>
+      </div>
+      <div class="evol-arrow">↓</div>
+      <div class="evol-step final">
+        <div class="evol-label final">Projecte real</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING MAC WINDOWS -->
+
+  <!-- Window 1: Curiositat — logo iterations -->
+  <div class="fwin" style="left:480px;top:88px;width:330px">
+    <div class="fwin-bar">
+      <div class="fd" style="background:#FF5F57"></div>
+      <div class="fd" style="background:#FEBC2E"></div>
+      <div class="fd" style="background:#28C840"></div>
+      <span class="fwin-label">Curiositat</span>
+    </div>
+    <img src="presentació/evolucion de los logos .jpg" alt="Curiositat">
+  </div>
+
+  <!-- Window 2: Avorriment — LOVE TIME TO tee -->
+  <div class="fwin" style="left:858px;top:70px;width:230px">
+    <div class="fwin-bar">
+      <div class="fd" style="background:#FF5F57"></div>
+      <div class="fd" style="background:#FEBC2E"></div>
+      <div class="fd" style="background:#28C840"></div>
+      <span class="fwin-label">Avorriment</span>
+    </div>
+    <img src="presentació/primer peça.JPG" alt="Avorriment">
+  </div>
+
+  <!-- Window 3: Primera peça — Kink's Menu ice cream tee -->
+  <div class="fwin" style="left:660px;top:350px;width:240px">
+    <div class="fwin-bar">
+      <div class="fd" style="background:#FF5F57"></div>
+      <div class="fd" style="background:#FEBC2E"></div>
+      <div class="fd" style="background:#28C840"></div>
+      <span class="fwin-label">Primera peça</span>
+    </div>
+    <img src="presentació/foto de la primer peça de kink 2.png" alt="Primera peça">
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════
+     S03 · OBJECTIUS
+══════════════════════════════════════ -->
+<div class="slide" id="s3">
+
+  <div class="meta-bar">
+    <span class="meta-tag">Objectius</span>
+    <span class="meta-num">03 — 11</span>
+  </div>
+
+  <div class="col">
+
+    <!-- Objectiu principal -->
+    <div class="main-obj">
+      <div class="main-obj-label">Objectiu principal</div>
+      <div class="main-obj-text">Consolidar <em>KINK</em> com una marca amb <em>identitat visual</em> pròpia i coherent</div>
+    </div>
+
+    <!-- Tres sub-objectius -->
+    <div class="grid">
+      <div class="obj">
+        <div class="obj-n">01</div>
+        <div class="obj-t">Construir un sistema visual</div>
+        <div class="obj-sub">Capaç de transmetre els valors de la marca</div>
+      </div>
+      <div class="obj">
+        <div class="obj-n">02</div>
+        <div class="obj-t">Desenvolupar productes físics reals</div>
+        <div class="obj-sub">Del disseny digital al producte tangible</div>
+      </div>
+      <div class="obj">
+        <div class="obj-n">03</div>
+        <div class="obj-t">Validar la marca en un context real</div>
+        <div class="obj-sub">Fora de l'entorn acadèmic</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════
+     S04 · MARC TEÒRIC
+══════════════════════════════════════ -->
+<div class="slide" id="s4">
+
+  <div class="meta-bar">
+    <span class="meta-tag">Marc Teòric</span>
+    <span class="meta-num">04 — 11</span>
+  </div>
+
+  <div class="col">
+    <div class="head">
+      <div class="ey" style="margin-bottom:12px">Quatre àrees d'investigació</div>
+      <div class="rule"></div>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="p-ico">◈</div>
+        <div class="p-name">Streetwear</div>
+        <div class="p-kws">
+          <span class="p-kw">Identitat</span>
+          <span class="p-kw">Pertinença</span>
+          <span class="p-kw">Valors</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="p-ico">◉</div>
+        <div class="p-name">Branding</div>
+        <div class="p-kws">
+          <span class="p-kw">Narrativa</span>
+          <span class="p-kw">Posicionament</span>
+          <span class="p-kw">Personalitat</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="p-ico">◐</div>
+        <div class="p-name">Disseny gràfic</div>
+        <div class="p-kws">
+          <span class="p-kw">Significat</span>
+          <span class="p-kw">Emoció</span>
+          <span class="p-kw">Sistema visual</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="p-ico">◎</div>
+        <div class="p-name">Xarxes Socials i Màrqueting</div>
+        <div class="p-kws">
+          <span class="p-kw">Validació</span>
+          <span class="p-kw">Comunitat</span>
+          <span class="p-kw">TikTok · Instagram</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════
+     S05 · REFERENTS
+══════════════════════════════════════ -->
+<div class="slide" id="s5">
+
+  <div class="layout">
+    <div class="header">
+      <span class="meta-tag">Referents</span>
+      <span style="font-family:var(--B);font-size:12px;color:#aaa;letter-spacing:.03em">Marques que han definit el nostre posicionament</span>
+      <span class="meta-num">05 — 11</span>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <img class="cell-bg" src="presentació/niude project.jpg" alt="">
+        <div class="cell-tag"><span class="pill pill-fill" style="font-size:9px;padding:5px 12px">Comunitat</span></div>
+        <div class="cell-name">Nude Project</div>
+        <div class="cell-learn">Comunitat · Pionera · Màrqueting</div>
+      </div>
+      <div class="cell">
+        <img class="cell-bg" src="presentació/scuffers.jpg" alt="">
+        <div class="cell-tag"><span class="pill pill-line-w" style="font-size:9px;padding:5px 12px">Producte</span></div>
+        <div class="cell-name">Scuffers</div>
+        <div class="cell-learn">Producte · Consistència visual</div>
+      </div>
+      <div class="cell">
+        <img class="cell-bg" src="presentació/noemotions.jpg" alt="">
+        <div class="cell-tag"><span class="pill pill-line-w" style="font-size:9px;padding:5px 12px">Estètica</span></div>
+        <div class="cell-name">NoEmotions</div>
+        <div class="cell-learn">Transparència · Fidelitat</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════
+     S06 · METODOLOGIA
+══════════════════════════════════════ -->
+<!-- ══════════════════════════════════════
+     S06 · CONSTRUCCIÓ DE KINK
+══════════════════════════════════════ -->
+<div class="slide" id="s6">
+
+  <div class="meta-bar">
+    <span class="meta-tag">Construcció de KINK</span>
+    <span class="meta-num">06 — 11</span>
+  </div>
+
+  <!-- Columna info esquerra -->
+  <div class="s7-info">
+
+    <div>
+      <div class="block-label">Sistema cromàtic</div>
+      <div class="palette">
+        <div class="sw-wrap"><div class="sw" style="background:#7699D6"></div><div class="sw-hex">Azul KINK</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#24A2DA"></div><div class="sw-hex">Azul Tech</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#E6E9EE;border:1px solid #ddd"></div><div class="sw-hex">Gris Clar</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#C4C2C1"></div><div class="sw-hex">Gris Pedra</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#0C0C0C"></div><div class="sw-hex">Negro</div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="block-label">Tipografia</div>
+      <div class="type-row">
+        <div class="type-item">
+          <div class="ta">Aa</div>
+          <div class="td">Izmir Extrabold</div>
+        </div>
+        <div class="type-item">
+          <div class="tb">Aa</div>
+          <div class="td">Izmir Regular</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="block-label">Públic objectiu</div>
+      <div class="pub-pills">
+        <span class="pub-yes">Mindset concret</span>
+        <span class="pub-yes">Cultura urbana</span>
+        <span class="pub-no">Per a tothom</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 3 finestres guia d'estils -->
+  <div class="s7-wins">
+    <div class="s7w">
+      <div class="s7w-bar"></div>
+      <img src="presentació/guia estils seleccion/1.png" alt="Guia estils 1">
+    </div>
+    <div class="s7w">
+      <div class="s7w-bar"></div>
+      <img src="presentació/guia estils seleccion/2.png" alt="Guia estils 2">
+    </div>
+    <div class="s7w">
+      <div class="s7w-bar"></div>
+      <img src="presentació/guia estils seleccion/3.png" alt="Guia estils 3">
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════
+     S08 · DESENVOLUPAMENT
+══════════════════════════════════════ -->
+<div class="slide" id="s7">
+
+  <div class="meta-bar">
+    <span class="meta-tag">Desenvolupament del Projecte</span>
+    <span class="meta-num">07 — 11</span>
+  </div>
+
+  <!-- Left title -->
+  <div class="s8-title">
+    <h2>El procés.<br><em>No el resultat.</em></h2>
+    <p>Del disseny digital<br>al producte físic.</p>
+    <div style="margin-top:28px;display:flex;flex-direction:column;gap:7px;">
+      <span style="font-family:var(--B);font-size:8.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--azul);">Punts clau</span>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <span style="font-family:var(--B);font-size:9px;padding:4px 10px;border-radius:100px;border:1px solid rgba(12,12,12,.2);color:var(--negro);display:inline-block;width:fit-content;">Proves</span>
+        <span style="font-family:var(--B);font-size:9px;padding:4px 10px;border-radius:100px;border:1px solid rgba(12,12,12,.2);color:var(--negro);display:inline-block;width:fit-content;">Mostres</span>
+        <span style="font-family:var(--B);font-size:9px;padding:4px 10px;border-radius:100px;border:1px solid rgba(12,12,12,.2);color:var(--negro);display:inline-block;width:fit-content;">Modificar dissenys</span>
+        <span style="font-family:var(--B);font-size:9px;padding:4px 10px;border-radius:100px;border:1px solid rgba(12,12,12,.2);color:var(--negro);display:inline-block;width:fit-content;">Errors de producció</span>
+        <span style="font-family:var(--B);font-size:9px;padding:4px 10px;border-radius:100px;border:1px solid rgba(12,12,12,.2);color:var(--negro);display:inline-block;width:fit-content;">Decisions reals</span>
+        <span style="font-family:var(--B);font-size:9px;padding:4px 10px;border-radius:100px;border:1px solid rgba(12,12,12,.2);color:var(--negro);display:inline-block;width:fit-content;">Proveïdors reals</span>
+        <span style="font-family:var(--B);font-size:9px;padding:4px 10px;border-radius:100px;border:1px solid rgba(12,12,12,.2);color:var(--negro);display:inline-block;width:fit-content;">Timings</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win 1: Disseny digital -->
+  <div class="win" style="left:300px;top:100px;width:272px">
+    <div class="win-bar">
+      <div class="wd" style="background:#FF5F57"></div>
+      <div class="wd" style="background:#FEBC2E"></div>
+      <div class="wd" style="background:#28C840"></div>
+      <span class="win-label">Disseny digital</span>
+    </div>
+    <img src="presentació/unnamed-12.png" alt="Disseny digital" style="height:210px;object-fit:cover;object-position:center">
+  </div>
+
+  <!-- Win 2: Producte real (mateix ample i alçada d'imatge) -->
+  <div class="win" style="left:590px;top:100px;width:272px">
+    <div class="win-bar">
+      <div class="wd" style="background:#FF5F57"></div>
+      <div class="wd" style="background:#FEBC2E"></div>
+      <div class="wd" style="background:#28C840"></div>
+      <span class="win-label">Producte real</span>
+    </div>
+    <img src="presentació/unnamed-11.png" alt="Producte real" style="height:210px;object-fit:cover;object-position:center">
+  </div>
+
+  <!-- Connector entre Win1 i Win2 -->
+  <div class="pair-connector" style="left:300px;top:354px;width:562px;"></div>
+
+  <!-- Win 3: Mostres -->
+  <div class="win" style="left:900px;top:88px;width:260px">
+    <div class="win-bar">
+      <div class="wd" style="background:#FF5F57"></div>
+      <div class="wd" style="background:#FEBC2E"></div>
+      <div class="wd" style="background:#28C840"></div>
+      <span class="win-label">Mostres</span>
+    </div>
+    <img src="presentació/unnamed-9.png" alt="Mostres" style="height:210px;object-fit:cover;object-position:center">
+  </div>
+
+  <!-- Win 4: Evolució del logo -->
+  <div class="win" style="left:404px;top:416px;width:300px">
+    <div class="win-bar">
+      <div class="wd" style="background:#FF5F57"></div>
+      <div class="wd" style="background:#FEBC2E"></div>
+      <div class="wd" style="background:#28C840"></div>
+      <span class="win-label">Evolució del logo</span>
+    </div>
+    <img src="presentació/unnamed-19.png" alt="Evolució logo" style="height:210px;object-fit:contain;background:#f8f8f8">
+  </div>
+
+  <!-- Win 5: Tech pack -->
+  <div class="win" style="left:736px;top:400px;width:320px">
+    <div class="win-bar">
+      <div class="wd" style="background:#FF5F57"></div>
+      <div class="wd" style="background:#FEBC2E"></div>
+      <div class="wd" style="background:#28C840"></div>
+      <span class="win-label">Tech pack</span>
+    </div>
+    <img src="presentació/tech pack.jpg" alt="Tech pack" style="height:210px;object-fit:cover;object-position:center top">
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════
+     S09 · RESULTAT FINAL
+══════════════════════════════════════ -->
+<div class="slide" id="s8">
+
+  <div class="meta-bar" style="z-index:20">
+    <span class="meta-tag">Resultat Final</span>
+    <span class="meta-num">08 — 11</span>
+  </div>
+
+  <!-- Top text -->
+  <div class="s9-top">
+    <div class="s9-title-block">
+      <div class="s9-title">Un univers<br>visual complet.</div>
+    </div>
+    <div class="s9-divider"></div>
+    <div class="s9-desc">Producte, packaging, etiquetes i contingut digital amb una sola identitat. Coherència que converteix una marca en alguna cosa reconeixible.</div>
+    <div class="s9-tags">
+      <span class="s9-tag">Producte</span>
+      <span class="s9-tag">Identitat gràfica</span>
+      <span class="s9-tag">Contingut digital</span>
+      <span class="s9-tag">Packaging</span>
+    </div>
+  </div>
+
+  <div class="s9-grid">
+    <div class="s9-cell">
+      <img class="s9-bg" src="presentació/prendas.png" alt="Producte">
+      <div class="s9-label">01</div>
+      <div class="s9-name">Producte</div>
+    </div>
+    <div class="s9-cell">
+      <img class="s9-bg" src="presentació/portada.png" alt="Identitat gràfica" style="object-position:25% top">
+      <div class="s9-label">02</div>
+      <div class="s9-name">Identitat gràfica</div>
+    </div>
+    <div class="s9-cell">
+      <img class="s9-bg" src="presentació/pie.png" alt="Contingut digital">
+      <div class="s9-label">03</div>
+      <div class="s9-name">Contingut digital</div>
+    </div>
+    <div class="s9-cell">
+      <img class="s9-bg" src="presentació/packaging.jpg" alt="Packaging">
+      <div class="s9-label">04</div>
+      <div class="s9-name">Packaging</div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════
+     S10 · VALIDACIÓ
+══════════════════════════════════════ -->
+<div class="slide" id="s9">
+
+  <div class="meta-bar">
+    <span class="meta-tag">Validació</span>
+    <span class="meta-num">09 — 11</span>
+  </div>
+
+  <div class="layout">
+
+    <!-- LEFT: stats -->
+    <div class="left-col">
+      <div class="head">
+        <div class="ey" style="margin-bottom:12px">La marca sortint de l'entorn acadèmic</div>
+        <div class="rule"></div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-n">2.000+</div>
+          <div class="stat-l">Seguidors orgànics</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">0€</div>
+          <div class="stat-l">En publicitat</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">50u</div>
+          <div class="stat-l">Primera comanda</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">2</div>
+          <div class="stat-l">Plataformes actives</div>
+        </div>
+      </div>
+      <div class="platforms">
+        <div class="plat"><div class="plat-dot"></div>TikTok</div>
+        <div class="plat"><div class="plat-dot" style="background:var(--azult)"></div>Instagram</div>
+        <div class="plat"><div class="plat-dot" style="background:var(--grisp)"></div>Comunitat KINK</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: mac-window photo cards -->
+    <div class="photos-area">
+
+      <div class="pw">
+        <div class="pw-bar"><div class="pw-title">daisy — foto</div></div>
+        <img class="pw-img" src="presentació/daisy 1.jpg" alt="Daisy 1">
+      </div>
+
+      <div class="pw">
+        <div class="pw-bar"><div class="pw-title">daisy — disseny</div></div>
+        <img class="pw-img" src="presentació/daisy 2.jpg" alt="Daisy 2">
+      </div>
+
+      <div class="pw">
+        <div class="pw-bar"><div class="pw-title">daisy — interaccions</div></div>
+        <img class="pw-img" src="presentació/captura daisy.png" alt="Captura Daisy" style="object-position:center bottom;">
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════
+     S11 · CONCLUSIONS
+══════════════════════════════════════ -->
+<div class="slide" id="s10">
+
+  <div class="s11-win">
+    <div class="s11-win-bar"></div>
+    <img src="presentació/hombres.png" alt="">
+  </div>
+
+  <div class="meta-bar">
+    <span class="meta-tag">Conclusions</span>
+    <span class="meta-num">10 — 11</span>
+  </div>
+
+  <div class="col">
+    <div class="head">
+      <div class="ey" style="margin-bottom:0">El que hem après</div>
+    </div>
+    <div class="items">
+      <div class="ci">
+        <div class="ci-n">01</div>
+        <div class="ci-t">Disseny = <em>eina narrativa</em></div>
+      </div>
+      <div class="ci">
+        <div class="ci-n">02</div>
+        <div class="ci-t">Identitat <em>≥</em> producte</div>
+      </div>
+      <div class="ci">
+        <div class="ci-n">03</div>
+        <div class="ci-t">KINK <em>continua</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-label">Coneixements aplicats</div>
+    <div class="footer-pills">
+      <span class="fp">Disseny gràfic</span>
+      <span class="fp">Edició de vídeo</span>
+      <span class="fp">Muntatge</span>
+      <span class="fp">Codi</span>
+      <span class="fp">Disseny web</span>
+      <span class="fp">Màrqueting</span>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════
+     S12 · FINAL
+══════════════════════════════════════ -->
+<div class="slide" id="s11">
+
+  <img class="bg" src="presentació/unnamed-13.png" alt="">
+
+  <div class="center">
+    <div class="f-logo"><img src="presentació/carpeta sin título/1x/Mesa de trabajo 1 copia 3.png" alt="KINK estrella"></div>
+    <div class="f-word">Gràcies.</div>
+  </div>
+
+</div>
+
+
+<!-- PROGRESS BAR -->
+<div id="prog"></div>
+
+</div><!-- #pres -->
+
+<script>
+(function(){
+  const pres   = document.getElementById('pres');
+  const slides = Array.from(document.querySelectorAll('#pres > .slide'));
+
+  /* ── TOP LOGO ── */
+  const noLogo = ['s1','s12'];
+  slides.forEach(slide => {
+    if(noLogo.includes(slide.id)) return;
+    const logo = document.createElement('img');
+    logo.src = 'presentació/carpeta sin título/1x/Mesa de trabajo 1.png';
+    logo.style.cssText = 'position:absolute;top:26px;left:50%;transform:translateX(-50%);height:20px;width:auto;pointer-events:none;z-index:10;';
+    slide.appendChild(logo);
+  });
+  const prog   = document.getElementById('prog');
+  let cur = 0;
+
+  /* ── SCALE ── */
+  function scale(){
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    pres.style.transform = 'scale(' + s + ')';
+  }
+  scale();
+  window.addEventListener('resize', scale);
+
+  /* ── NAVIGATE ── */
+  function go(n){
+    slides[cur].classList.remove('active');
+    cur = Math.max(0, Math.min(slides.length - 1, n));
+    slides[cur].classList.add('active');
+    prog.style.width = ((cur + 1) / slides.length * 100) + '%';
+  }
+
+  /* ── KEYBOARD ── */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') go(cur + 1);
+    if(e.key === 'ArrowLeft'  || e.key === 'ArrowUp')                    go(cur - 1);
+    if(e.key === 'Home') go(0);
+    if(e.key === 'End')  go(slides.length - 1);
+  });
+
+  /* ── CLICK ── */
+  pres.addEventListener('click', function(){ go(cur + 1); });
+
+  go(0);
+})();
+</script>
+
+</body>
+</html>
